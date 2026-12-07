@@ -1,0 +1,100 @@
+title: SentinelDen sentinelctl audit
+summary: Audit your iOS or Android build with sentinelctl, the free SentinelDen Studio CLI, and fail on findings. The build is never uploaded.
+description: |-
+  Runs the same audit engine as SentinelDen Studio on an `.ipa`, `.app`, `.apk`,
+  `.aab` or Mach-O: secrets, crypto misuse, transport security, platform
+  hardening, MASVS control coverage and a CycloneDX SBOM. It writes SARIF, JSON
+  and Markdown reports to the deploy directory and fails the build when a
+  finding reaches your threshold, a policy fails or a required protection is
+  missing.
+
+  The audit runs on the Bitrise machine. The build is never uploaded. On Linux
+  stacks the step downloads the static CLI and checks it against a SHA-256
+  pinned in this step before running it; on macOS stacks it uses Homebrew.
+website: https://sentinelden.com/audit
+source_code_url: https://github.com/sentinelden/bitrise-step-sentinelctl-audit
+support_url: https://github.com/sentinelden/bitrise-step-sentinelctl-audit/issues
+project_type_tags:
+  - ios
+  - android
+  - react-native
+  - flutter
+  - cordova
+  - ionic
+type_tags:
+  - test
+is_always_run: false
+is_skippable: false
+toolkit:
+  bash:
+    entry_file: step.sh
+deps:
+  apt_get:
+    - name: curl
+    - name: unzip
+inputs:
+  - binary_path: ""
+    opts:
+      title: Build to audit
+      summary: The .ipa, .app, .apk, .aab or Mach-O. Empty means the first of $BITRISE_IPA_PATH, $BITRISE_AAB_PATH and $BITRISE_APK_PATH.
+  - severity_threshold: high
+    opts:
+      title: Severity threshold
+      summary: Fail at this severity or above.
+      value_options:
+        - critical
+        - high
+        - medium
+        - low
+        - info
+      is_required: true
+  - policy: ""
+    opts:
+      title: Policy
+      summary: standard (no criticals), strict (no critical or high, no broken crypto) or the path of a policy JSON file.
+  - require_protections: ""
+    opts:
+      title: Required protections
+      summary: Comma-separated. jailbreak-detection, anti-debug, hook-detection, tamper-detection, certificate-pinning, attestation, runtime-guard.
+  - rule_packs: ""
+    opts:
+      title: Rule packs
+      summary: Rule packs exported from Studio, comma-separated paths.
+  - rule_pack_keys: ""
+    opts:
+      title: Rule pack keys
+      summary: Base64 Ed25519 keys a rule pack must be signed with. With a key set, any other pack is refused.
+  - notes: ""
+    opts:
+      title: Notes
+      summary: Notes exported from Studio's Research workbench; each note is reported as a finding.
+  - fail_build: "yes"
+    opts:
+      title: Fail the build when a gate fails
+      value_options:
+        - "yes"
+        - "no"
+      is_required: true
+  - output_dir: $BITRISE_DEPLOY_DIR/sentinel-reports
+    opts:
+      title: Report directory
+      summary: Inside the deploy directory, the reports become build artifacts.
+outputs:
+  - SENTINELCTL_EXIT_CODE:
+      opts:
+        title: The audit's exit code (0 clean, 2 a gate failed)
+  - SENTINELCTL_FINDING_COUNT:
+      opts:
+        title: How many findings the audit reported
+  - SENTINELCTL_SARIF_PATH:
+      opts:
+        title: The SARIF 2.1 report
+  - SENTINELCTL_SBOM_PATH:
+      opts:
+        title: The CycloneDX 1.6 SBOM
+  - SENTINELCTL_JSON_PATH:
+      opts:
+        title: The full JSON report
+  - SENTINELCTL_MARKDOWN_PATH:
+      opts:
+        title: The Markdown report
