@@ -7,9 +7,9 @@ set -uo pipefail
 # The Linux CLI this step downloads when sentinelctl is not installed, and the
 # SHA-256 of each binary. The .sha256 published beside a binary comes from the
 # same release, so a digest pinned here is what catches a swapped asset.
-CLI_VERSION="1.20.1"
-CLI_SHA256_AMD64="56b130df0ea259f90cfa46fe8c7e9f7eafa00ace62a31374087337fda98e3927"
-CLI_SHA256_ARM64="0036b0dbdc20ae377028e933b12dfca2f683f6b529c93641ca4c53c36e80d649"
+CLI_VERSION="1.21.0"
+CLI_SHA256_AMD64="edd70a628454a2a55fc5cb5a59350b94907cacd13556f71058cf261e993ebeb5"
+CLI_SHA256_ARM64="205ccd2b8d1662c6ea53d93e180e61478c477b0bb06434e1ae8adb3bbd03f049"
 CLI_BASE="https://github.com/sentinelden/sentinelctl-action/releases/download/cli-v${CLI_VERSION}"
 
 PROTECTIONS="jailbreak-detection anti-debug hook-detection tamper-detection certificate-pinning attestation runtime-guard"
