@@ -58,7 +58,7 @@ The report names match the GitHub Action's and the fastlane plugin's.
 
 If `sentinelctl` is already on `PATH`, the step uses it. On macOS stacks it
 installs it with Homebrew (`sentinelden/tap/sentinelctl`). On Linux stacks it
-downloads the static CLI 1.21.0 from the
+downloads the static CLI 1.22.0 from the
 [sentinelctl-action releases](https://github.com/sentinelden/sentinelctl-action/releases)
 and checks it against a SHA-256 pinned in `step.sh` before running it; a binary
 that does not match is never run.
